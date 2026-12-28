@@ -5,6 +5,7 @@ FROM php:8.4-apache
 
 ARG ESPOCRM_VERSION=10.1.10
 ARG REALESTATE_EXT_VERSION=1.8.7
+ARG MCP_EXT_VERSION=0.5.0
 ARG APP_NAME=SmartRealEstate
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html
@@ -36,6 +37,15 @@ RUN curl -fsSL -o /tmp/ext.zip \
     && cp -a /tmp/ext-src/files/. /var/www/html/ \
     && cp /tmp/ext-src/manifest.json /var/www/html/real-estate-manifest.json \
     && rm -rf /tmp/ext.zip /tmp/ext-src
+
+# Official MCP extension (espocrm/ext-mcp): same overlay approach.
+# EspoCRM becomes an MCP server for AI agents (Administration > MCP Endpoints).
+RUN curl -fsSL -o /tmp/mcp.zip \
+        "https://www.espocrm.com/downloads/mcp/mcp-${MCP_EXT_VERSION}.zip" \
+    && mkdir -p /tmp/mcp-src && unzip -q /tmp/mcp.zip -d /tmp/mcp-src \
+    && cp -a /tmp/mcp-src/files/. /var/www/html/ \
+    && cp /tmp/mcp-src/manifest.json /var/www/html/mcp-manifest.json 2>/dev/null || true \
+    && rm -rf /tmp/mcp.zip /tmp/mcp-src
 
 # Apache: allow .htaccess (EspoCRM ships its own rewrite rules)
 RUN sed -ri 's!AllowOverride None!AllowOverride All!g' /etc/apache2/apache2.conf
