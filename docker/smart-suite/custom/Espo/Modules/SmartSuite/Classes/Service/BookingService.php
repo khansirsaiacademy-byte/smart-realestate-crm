@@ -136,13 +136,15 @@ class BookingService
             $hostId = null;
 
             if ($hosts) {
-                $host = $this->pickHost($hosts, $startUtc, $endUtc);
+                $host = $this->pickHost($hosts, $startUtc, $endUtc, (bool) $page->get('roundRobin'));
 
                 if (!$host) {
                     $available = false;
                 } else {
                     $hostId = $host->getId();
                 }
+            } else {
+                $available = !$this->hasPageConflict((string) $page->getId(), $startUtc, $endUtc);
             }
 
             $slots[] = [
@@ -255,6 +257,30 @@ class BookingService
         return false;
     }
 
+    private function hasPageConflict(string $pageId, DateTimeImmutable $startUtc, DateTimeImmutable $endUtc): bool
+    {
+        $start = $startUtc->format('Y-m-d H:i:s');
+        $end = $endUtc->format('Y-m-d H:i:s');
+
+        $bookings = $this->entityManager->getRDBRepository('SrBooking')
+            ->where([
+                'bookingPageId' => $pageId,
+                'status' => ['Pending', 'Confirmed'],
+            ])
+            ->find();
+
+        foreach ($bookings as $booking) {
+            $bookingStart = (string) $booking->get('startDateTime');
+            $bookingEnd = (string) ($booking->get('endDateTime') ?: $bookingStart);
+
+            if ($bookingStart < $end && $bookingEnd > $start) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private function countHostBookings(string $hostId): int
     {
         return $this->entityManager->getRDBRepository('SrBooking')
@@ -318,6 +344,13 @@ class BookingService
             throw new BadRequest("The selected time is outside available hours.");
         }
 
+        $buffer = max(0, (int) ($page->get('bufferMinutes') ?: 0));
+        $step = $duration + $buffer;
+
+        if (($minutes - $dayStart) % $step !== 0) {
+            throw new BadRequest("Please select an available time slot.");
+        }
+
         $startLocal = $day->setTime(intdiv($minutes, 60), $minutes % 60);
 
         if ($startLocal <= new DateTimeImmutable('now', $timezone)) {
@@ -337,6 +370,8 @@ class BookingService
             if (!$host) {
                 throw new Conflict("Sorry, this slot was just taken. Please choose another time.");
             }
+        } elseif ($this->hasPageConflict((string) $page->getId(), $startUtc, $endUtc)) {
+            throw new Conflict("Sorry, this slot was just taken. Please choose another time.");
         }
 
         $booking = $this->entityManager->getNewEntity('SrBooking');
