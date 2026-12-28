@@ -1,0 +1,37 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "status"
+                }
+            ],
+            [
+                {
+                    "name": "currency"
+                },
+                {
+                    "name": "effectiveDate"
+                }
+            ],
+            [
+                {
+                    "name": "expiryDate"
+                },
+                {
+                    "name": "description"
+                }
+            ],
+            [
+                {
+                    "name": "assignedUser"
+                },
+                false
+            ]
+        ]
+    }
+]

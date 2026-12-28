@@ -1,0 +1,16 @@
+{
+    "iconClass": "fas fa-box",
+    "color": "#0ea5e9",
+    "relationshipPanels": {
+        "stockMovements": {
+            "layout": "list",
+            "create": true,
+            "select": false
+        },
+        "priceBookEntries": {
+            "layout": "list",
+            "create": true,
+            "select": false
+        }
+    }
+}

@@ -1,0 +1,63 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "account"
+                }
+            ],
+            [
+                {
+                    "name": "contact"
+                },
+                {
+                    "name": "quote"
+                }
+            ],
+            [
+                {
+                    "name": "status"
+                },
+                {
+                    "name": "orderDate"
+                }
+            ],
+            [
+                {
+                    "name": "deliveryDate"
+                },
+                {
+                    "name": "currency"
+                }
+            ],
+            [
+                {
+                    "name": "subtotal"
+                },
+                {
+                    "name": "discountAmount"
+                }
+            ],
+            [
+                {
+                    "name": "taxAmount"
+                },
+                {
+                    "name": "total"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                },
+                {
+                    "name": "assignedUser"
+                }
+            ]
+        ]
+    }
+]

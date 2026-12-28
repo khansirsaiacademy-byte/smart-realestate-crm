@@ -1,0 +1,47 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "provider"
+                }
+            ],
+            [
+                {
+                    "name": "baseUrl"
+                },
+                {
+                    "name": "model"
+                }
+            ],
+            [
+                {
+                    "name": "apiKey"
+                },
+                {
+                    "name": "temperature"
+                }
+            ],
+            [
+                {
+                    "name": "systemPrompt"
+                },
+                {
+                    "name": "isActive"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                },
+                {
+                    "name": "assignedUser"
+                }
+            ]
+        ]
+    }
+]

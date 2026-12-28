@@ -1,0 +1,75 @@
+[
+    {
+        "route": "/SmartSuite/ai/summary",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\AiSummary"
+    },
+    {
+        "route": "/SmartSuite/ai/paste",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\AiPaste"
+    },
+    {
+        "route": "/SmartSuite/ai/email",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\AiEmail"
+    },
+    {
+        "route": "/SmartSuite/ai/formula",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\AiFormula"
+    },
+    {
+        "route": "/SmartSuite/report/:id/run",
+        "method": "get",
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\ReportRun"
+    },
+    {
+        "route": "/SmartSuite/bpm/:id/run",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\BpmRun"
+    },
+    {
+        "route": "/SmartSuite/quote/:id/convert",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\QuoteConvert"
+    },
+    {
+        "route": "/SmartSuite/salesOrder/:id/invoice",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\SalesOrderInvoice"
+    },
+    {
+        "route": "/SmartSuite/purchaseOrder/:id/receive",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\PurchaseOrderReceive"
+    },
+    {
+        "route": "/SmartSuite/booking/page/:slug",
+        "method": "get",
+        "noAuth": true,
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\BookingPageData"
+    },
+    {
+        "route": "/SmartSuite/booking/book",
+        "method": "post",
+        "noAuth": true,
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\BookingBook"
+    },
+    {
+        "route": "/SmartSuite/booking/public/:slug",
+        "method": "get",
+        "noAuth": true,
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\BookingPublic"
+    },
+    {
+        "route": "/SmartSuite/asterisk/test",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\AsteriskTest"
+    },
+    {
+        "route": "/SmartSuite/asterisk/call",
+        "method": "post",
+        "actionClassName": "Espo\\Modules\\SmartSuite\\Api\\AsteriskCall"
+    }
+]

@@ -1,0 +1,8 @@
+[
+    "name",
+    "sku",
+    "type",
+    "price",
+    "stockQuantity",
+    "status"
+]

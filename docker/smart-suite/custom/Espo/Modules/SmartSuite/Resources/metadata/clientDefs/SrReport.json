@@ -1,0 +1,21 @@
+{
+    "iconClass": "fas fa-chart-bar",
+    "color": "#059669",
+    "controller": "smart-suite:controllers/sr-report",
+    "views": {
+        "detail": "smart-suite:views/sr-report/detail"
+    },
+    "recordViews": {
+        "detail": "smart-suite:views/sr-report/record/detail"
+    },
+    "menu": {
+        "list": {
+            "dropdown": [
+                {
+                    "link": "#SrReport/runner",
+                    "label": "Report Runner"
+                }
+            ]
+        }
+    }
+}

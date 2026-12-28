@@ -1,0 +1,61 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "host"
+                }
+            ],
+            [
+                {
+                    "name": "port"
+                },
+                {
+                    "name": "username"
+                }
+            ],
+            [
+                {
+                    "name": "secret"
+                },
+                {
+                    "name": "context"
+                }
+            ],
+            [
+                {
+                    "name": "defaultExtension"
+                },
+                {
+                    "name": "isActive"
+                }
+            ],
+            [
+                {
+                    "name": "status"
+                },
+                {
+                    "name": "lastCheckedAt"
+                }
+            ],
+            [
+                {
+                    "name": "lastError"
+                },
+                {
+                    "name": "description"
+                }
+            ],
+            [
+                {
+                    "name": "assignedUser"
+                },
+                false
+            ]
+        ]
+    }
+]

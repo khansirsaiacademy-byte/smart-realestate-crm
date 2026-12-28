@@ -1,0 +1,69 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "account"
+                }
+            ],
+            [
+                {
+                    "name": "contact"
+                },
+                {
+                    "name": "opportunity"
+                }
+            ],
+            [
+                {
+                    "name": "property"
+                },
+                {
+                    "name": "status"
+                }
+            ],
+            [
+                {
+                    "name": "quoteDate"
+                },
+                {
+                    "name": "validUntil"
+                }
+            ],
+            [
+                {
+                    "name": "currency"
+                },
+                {
+                    "name": "subtotal"
+                }
+            ],
+            [
+                {
+                    "name": "discountAmount"
+                },
+                {
+                    "name": "taxAmount"
+                }
+            ],
+            [
+                {
+                    "name": "total"
+                },
+                {
+                    "name": "description"
+                }
+            ],
+            [
+                {
+                    "name": "assignedUser"
+                },
+                false
+            ]
+        ]
+    }
+]

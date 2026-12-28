@@ -1,0 +1,25 @@
+{
+    "iconClass": "fas fa-file-invoice-dollar",
+    "color": "#16a34a",
+    "controller": "smart-suite:controllers/sr-quote",
+    "views": {
+        "detail": "smart-suite:views/sr-quote/detail"
+    },
+    "menu": {
+        "list": {
+            "dropdown": [
+                {
+                    "link": "#SrQuote/aiTools",
+                    "label": "AI Tools"
+                }
+            ]
+        }
+    },
+    "relationshipPanels": {
+        "items": {
+            "layout": "list",
+            "create": true,
+            "select": false
+        }
+    }
+}

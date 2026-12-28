@@ -1,0 +1,33 @@
+{
+    "iconClass": "fas fa-project-diagram",
+    "color": "#7c3aed",
+    "controller": "smart-suite:controllers/sr-project",
+    "views": {
+        "detail": "smart-suite:views/sr-project/detail"
+    },
+    "recordViews": {
+        "detail": "smart-suite:views/sr-project/record/detail"
+    },
+    "menu": {
+        "list": {
+            "dropdown": [
+                {
+                    "link": "#SrProject/gantt",
+                    "label": "Gantt"
+                }
+            ]
+        }
+    },
+    "relationshipPanels": {
+        "milestones": {
+            "layout": "list",
+            "create": true,
+            "select": false
+        },
+        "tasks": {
+            "layout": "list",
+            "create": true,
+            "select": false
+        }
+    }
+}

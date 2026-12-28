@@ -1,0 +1,61 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "entityType"
+                }
+            ],
+            [
+                {
+                    "name": "event"
+                },
+                {
+                    "name": "conditionField"
+                }
+            ],
+            [
+                {
+                    "name": "conditionOperator"
+                },
+                {
+                    "name": "conditionValue"
+                }
+            ],
+            [
+                {
+                    "name": "actionType"
+                },
+                {
+                    "name": "actionField"
+                }
+            ],
+            [
+                {
+                    "name": "actionValue"
+                },
+                {
+                    "name": "isActive"
+                }
+            ],
+            [
+                {
+                    "name": "runCount"
+                },
+                {
+                    "name": "lastRunAt"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                },
+                false
+            ]
+        ]
+    }
+]

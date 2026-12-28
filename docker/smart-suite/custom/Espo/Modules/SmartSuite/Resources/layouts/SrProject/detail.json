@@ -1,0 +1,61 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "number"
+                }
+            ],
+            [
+                {
+                    "name": "status"
+                },
+                {
+                    "name": "priority"
+                }
+            ],
+            [
+                {
+                    "name": "progress"
+                },
+                {
+                    "name": "startDate"
+                }
+            ],
+            [
+                {
+                    "name": "endDate"
+                },
+                {
+                    "name": "budget"
+                }
+            ],
+            [
+                {
+                    "name": "account"
+                },
+                {
+                    "name": "contact"
+                }
+            ],
+            [
+                {
+                    "name": "property"
+                },
+                {
+                    "name": "description"
+                }
+            ],
+            [
+                {
+                    "name": "assignedUser"
+                },
+                false
+            ]
+        ]
+    }
+]

@@ -1,0 +1,94 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "maxLength": 255
+        },
+        "description": {
+            "type": "text"
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true
+        },
+        "assignedUser": {
+            "type": "link"
+        },
+        "teams": {
+            "type": "linkMultiple"
+        },
+        "type": {
+            "type": "enum",
+            "options": [
+                "Summary",
+                "Paste",
+                "Email",
+                "Formula"
+            ],
+            "default": "Summary",
+            "displayAsLabel": true,
+            "audited": true
+        },
+        "entityType": {
+            "type": "varchar",
+            "maxLength": 100
+        },
+        "entityId": {
+            "type": "varchar",
+            "maxLength": 50
+        },
+        "prompt": {
+            "type": "text"
+        },
+        "response": {
+            "type": "text"
+        },
+        "status": {
+            "type": "enum",
+            "options": [
+                "Success",
+                "Error"
+            ],
+            "default": "Success",
+            "displayAsLabel": true,
+            "audited": true,
+            "style": {
+                "Success": "success",
+                "Error": "danger"
+            },
+            "view": "views/fields/enum-styled"
+        }
+    },
+    "links": {
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "assignedUser": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "teams": {
+            "type": "hasMany",
+            "entity": "Team",
+            "relationName": "entityTeam",
+            "layoutRelationshipsDisabled": true
+        }
+    }
+}

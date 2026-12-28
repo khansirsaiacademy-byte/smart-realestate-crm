@@ -1,0 +1,67 @@
+{
+    "smartSuite": {
+        "label": "Smart Suite",
+        "items": [
+            {
+                "url": "#SrReport",
+                "label": "Reports",
+                "description": "Create and manage reports",
+                "iconClass": "fas fa-chart-bar"
+            },
+            {
+                "url": "#SrReport/runner",
+                "label": "Report Runner",
+                "description": "Run reports and view charts",
+                "iconClass": "fas fa-play"
+            },
+            {
+                "url": "#SrWorkflow",
+                "label": "Workflows",
+                "description": "Automation rules",
+                "iconClass": "fas fa-bolt"
+            },
+            {
+                "url": "#SrBpmProcess",
+                "label": "BPM Processes",
+                "description": "Business process definitions",
+                "iconClass": "fas fa-sitemap"
+            },
+            {
+                "url": "#SrQuote/aiTools",
+                "label": "AI Tools",
+                "description": "AI summary, paste, email, formula",
+                "iconClass": "fas fa-robot"
+            },
+            {
+                "url": "#SrAiConfig",
+                "label": "AI Configuration",
+                "description": "AI provider settings",
+                "iconClass": "fas fa-key"
+            },
+            {
+                "url": "#SrAsteriskServer",
+                "label": "Asterisk / VoIP",
+                "description": "Telephony servers",
+                "iconClass": "fas fa-phone-alt"
+            },
+            {
+                "url": "#SrBookingPage",
+                "label": "Booking Pages",
+                "description": "Online booking pages",
+                "iconClass": "fas fa-calendar-check"
+            },
+            {
+                "url": "#SrProject/gantt",
+                "label": "Gantt",
+                "description": "Project Gantt view",
+                "iconClass": "fas fa-stream"
+            },
+            {
+                "url": "#SrProduct",
+                "label": "Products",
+                "description": "Product catalog",
+                "iconClass": "fas fa-box"
+            }
+        ]
+    }
+}

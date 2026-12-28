@@ -1,0 +1,26 @@
+{
+    "iconClass": "fas fa-file-signature",
+    "color": "#2563eb",
+    "menu": {
+        "list": {
+            "dropdown": [
+                {
+                    "link": "#SrQuote/aiTools",
+                    "label": "AI Tools"
+                }
+            ]
+        }
+    },
+    "relationshipPanels": {
+        "items": {
+            "layout": "list",
+            "create": true,
+            "select": false
+        },
+        "invoices": {
+            "layout": "list",
+            "create": true,
+            "select": false
+        }
+    }
+}

@@ -47,6 +47,11 @@ RUN curl -fsSL -o /tmp/mcp.zip \
     && cp /tmp/mcp-src/manifest.json /var/www/html/mcp-manifest.json 2>/dev/null || true \
     && rm -rf /tmp/mcp.zip /tmp/mcp-src
 
+# SmartSuite custom module (in-house reports, workflows, BPM, sales/inventory,
+# projects, AI tools, booking scheduler, Asterisk VoIP). Synced into the
+# persistent custom volumes by the entrypoint before every rebuild.
+COPY docker/smart-suite /opt/smart-suite
+
 # Apache: allow .htaccess (EspoCRM ships its own rewrite rules)
 RUN sed -ri 's!AllowOverride None!AllowOverride All!g' /etc/apache2/apache2.conf
 

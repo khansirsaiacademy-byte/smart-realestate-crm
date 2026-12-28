@@ -1,0 +1,61 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "slug"
+                }
+            ],
+            [
+                {
+                    "name": "title"
+                },
+                {
+                    "name": "status"
+                }
+            ],
+            [
+                {
+                    "name": "durationMinutes"
+                },
+                {
+                    "name": "bufferMinutes"
+                }
+            ],
+            [
+                {
+                    "name": "timezone"
+                },
+                {
+                    "name": "availableDays"
+                }
+            ],
+            [
+                {
+                    "name": "dayStart"
+                },
+                {
+                    "name": "dayEnd"
+                }
+            ],
+            [
+                {
+                    "name": "roundRobin"
+                },
+                {
+                    "name": "description"
+                }
+            ],
+            [
+                {
+                    "name": "assignedUser"
+                },
+                false
+            ]
+        ]
+    }
+]

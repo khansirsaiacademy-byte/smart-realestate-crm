@@ -1,0 +1,105 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "maxLength": 255
+        },
+        "description": {
+            "type": "text"
+        },
+        "quote": {
+            "type": "link"
+        },
+        "salesOrder": {
+            "type": "link"
+        },
+        "invoice": {
+            "type": "link"
+        },
+        "purchaseOrder": {
+            "type": "link"
+        },
+        "product": {
+            "type": "link"
+        },
+        "quantity": {
+            "type": "float",
+            "required": true,
+            "default": 1
+        },
+        "unitPrice": {
+            "type": "currency"
+        },
+        "discountPercent": {
+            "type": "float",
+            "default": 0
+        },
+        "taxRate": {
+            "type": "float",
+            "default": 0
+        },
+        "lineTotal": {
+            "type": "currency",
+            "readOnly": true
+        },
+        "taxAmount": {
+            "type": "currency",
+            "readOnly": true
+        },
+        "currency": {
+            "type": "varchar",
+            "default": "INR",
+            "maxLength": 10
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true
+        }
+    },
+    "links": {
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "quote": {
+            "type": "belongsTo",
+            "entity": "SrQuote",
+            "foreign": "items"
+        },
+        "salesOrder": {
+            "type": "belongsTo",
+            "entity": "SrSalesOrder",
+            "foreign": "items"
+        },
+        "invoice": {
+            "type": "belongsTo",
+            "entity": "SrInvoice",
+            "foreign": "items"
+        },
+        "purchaseOrder": {
+            "type": "belongsTo",
+            "entity": "SrPurchaseOrder",
+            "foreign": "items"
+        },
+        "product": {
+            "type": "belongsTo",
+            "entity": "SrProduct"
+        }
+    }
+}

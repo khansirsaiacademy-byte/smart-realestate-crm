@@ -1,0 +1,132 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "required": true,
+            "maxLength": 255
+        },
+        "description": {
+            "type": "text"
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true
+        },
+        "assignedUser": {
+            "type": "link"
+        },
+        "teams": {
+            "type": "linkMultiple"
+        },
+        "currency": {
+            "type": "varchar",
+            "default": "INR",
+            "maxLength": 10
+        },
+        "subtotal": {
+            "type": "currency",
+            "readOnly": true
+        },
+        "discountAmount": {
+            "type": "currency"
+        },
+        "taxAmount": {
+            "type": "currency",
+            "readOnly": true
+        },
+        "total": {
+            "type": "currency",
+            "readOnly": true
+        },
+        "account": {
+            "type": "link"
+        },
+        "contact": {
+            "type": "link"
+        },
+        "opportunity": {
+            "type": "link"
+        },
+        "property": {
+            "type": "link"
+        },
+        "status": {
+            "type": "enum",
+            "options": [
+                "Draft",
+                "Sent",
+                "Accepted",
+                "Rejected",
+                "Expired"
+            ],
+            "default": "Draft",
+            "displayAsLabel": true,
+            "audited": true,
+            "style": {
+                "Accepted": "success",
+                "Rejected": "danger",
+                "Expired": "danger"
+            },
+            "view": "views/fields/enum-styled"
+        },
+        "quoteDate": {
+            "type": "date"
+        },
+        "validUntil": {
+            "type": "date"
+        }
+    },
+    "links": {
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "assignedUser": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "teams": {
+            "type": "hasMany",
+            "entity": "Team",
+            "relationName": "entityTeam",
+            "layoutRelationshipsDisabled": true
+        },
+        "account": {
+            "type": "belongsTo",
+            "entity": "Account"
+        },
+        "contact": {
+            "type": "belongsTo",
+            "entity": "Contact"
+        },
+        "opportunity": {
+            "type": "belongsTo",
+            "entity": "Opportunity"
+        },
+        "property": {
+            "type": "belongsTo",
+            "entity": "RealEstateProperty"
+        },
+        "items": {
+            "type": "hasMany",
+            "entity": "SrDocumentItem",
+            "foreign": "quote"
+        }
+    }
+}

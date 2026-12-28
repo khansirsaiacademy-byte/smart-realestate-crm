@@ -1,0 +1,16 @@
+{
+    "iconClass": "fas fa-calendar-check",
+    "color": "#06b6d4",
+    "relationshipPanels": {
+        "hosts": {
+            "layout": "list",
+            "create": true,
+            "select": false
+        },
+        "bookings": {
+            "layout": "list",
+            "create": true,
+            "select": false
+        }
+    }
+}

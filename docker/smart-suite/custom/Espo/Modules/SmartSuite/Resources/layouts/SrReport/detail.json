@@ -1,0 +1,31 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "reportType"
+                }
+            ],
+            [
+                {
+                    "name": "chartType"
+                },
+                {
+                    "name": "isActive"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                },
+                {
+                    "name": "assignedUser"
+                }
+            ]
+        ]
+    }
+]

@@ -1,0 +1,63 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "sku"
+                }
+            ],
+            [
+                {
+                    "name": "type"
+                },
+                {
+                    "name": "category"
+                }
+            ],
+            [
+                {
+                    "name": "status"
+                },
+                {
+                    "name": "price"
+                }
+            ],
+            [
+                {
+                    "name": "cost"
+                },
+                {
+                    "name": "taxRate"
+                }
+            ],
+            [
+                {
+                    "name": "unit"
+                },
+                {
+                    "name": "trackInventory"
+                }
+            ],
+            [
+                {
+                    "name": "stockQuantity"
+                },
+                {
+                    "name": "reorderLevel"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                },
+                {
+                    "name": "assignedUser"
+                }
+            ]
+        ]
+    }
+]

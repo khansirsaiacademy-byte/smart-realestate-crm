@@ -1,0 +1,61 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "project"
+                }
+            ],
+            [
+                {
+                    "name": "milestone"
+                },
+                {
+                    "name": "status"
+                }
+            ],
+            [
+                {
+                    "name": "priority"
+                },
+                {
+                    "name": "startDate"
+                }
+            ],
+            [
+                {
+                    "name": "dueDate"
+                },
+                {
+                    "name": "completedDate"
+                }
+            ],
+            [
+                {
+                    "name": "estimatedHours"
+                },
+                {
+                    "name": "actualHours"
+                }
+            ],
+            [
+                {
+                    "name": "progress"
+                },
+                {
+                    "name": "description"
+                }
+            ],
+            [
+                {
+                    "name": "assignedUser"
+                },
+                false
+            ]
+        ]
+    }
+]

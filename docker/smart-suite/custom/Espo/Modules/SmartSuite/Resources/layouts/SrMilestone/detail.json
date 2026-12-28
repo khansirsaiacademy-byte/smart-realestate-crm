@@ -1,0 +1,39 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "project"
+                }
+            ],
+            [
+                {
+                    "name": "status"
+                },
+                {
+                    "name": "dueDate"
+                }
+            ],
+            [
+                {
+                    "name": "completedDate"
+                },
+                {
+                    "name": "order"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                },
+                {
+                    "name": "assignedUser"
+                }
+            ]
+        ]
+    }
+]

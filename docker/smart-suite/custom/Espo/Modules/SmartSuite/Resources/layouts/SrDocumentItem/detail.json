@@ -1,0 +1,61 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "quote"
+                },
+                {
+                    "name": "salesOrder"
+                }
+            ],
+            [
+                {
+                    "name": "invoice"
+                },
+                {
+                    "name": "purchaseOrder"
+                }
+            ],
+            [
+                {
+                    "name": "product"
+                },
+                {
+                    "name": "name"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                },
+                {
+                    "name": "quantity"
+                }
+            ],
+            [
+                {
+                    "name": "unitPrice"
+                },
+                {
+                    "name": "discountPercent"
+                }
+            ],
+            [
+                {
+                    "name": "taxRate"
+                },
+                {
+                    "name": "lineTotal"
+                }
+            ],
+            [
+                {
+                    "name": "taxAmount"
+                },
+                false
+            ]
+        ]
+    }
+]

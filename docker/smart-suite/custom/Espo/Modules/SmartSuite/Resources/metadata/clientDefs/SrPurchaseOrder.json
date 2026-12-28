@@ -1,0 +1,21 @@
+{
+    "iconClass": "fas fa-shopping-cart",
+    "color": "#d97706",
+    "menu": {
+        "list": {
+            "dropdown": [
+                {
+                    "link": "#SrQuote/aiTools",
+                    "label": "AI Tools"
+                }
+            ]
+        }
+    },
+    "relationshipPanels": {
+        "items": {
+            "layout": "list",
+            "create": true,
+            "select": false
+        }
+    }
+}

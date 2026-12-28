@@ -1,0 +1,11 @@
+{
+    "iconClass": "fas fa-flag",
+    "color": "#f59e0b",
+    "relationshipPanels": {
+        "tasks": {
+            "layout": "list",
+            "create": true,
+            "select": false
+        }
+    }
+}

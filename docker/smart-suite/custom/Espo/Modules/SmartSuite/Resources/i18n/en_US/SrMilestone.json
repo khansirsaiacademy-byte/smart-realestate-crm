@@ -1,0 +1,26 @@
+{
+    "fields": {
+        "name": "Name",
+        "description": "Description",
+        "createdAt": "Created At",
+        "modifiedAt": "Modified At",
+        "createdBy": "Created By",
+        "modifiedBy": "Modified By",
+        "assignedUser": "Assigned User",
+        "teams": "Teams",
+        "project": "Project",
+        "status": "Status",
+        "dueDate": "Due Date",
+        "completedDate": "Completed Date",
+        "order": "Order"
+    },
+    "links": {
+        "createdBy": "Created By",
+        "modifiedBy": "Modified By",
+        "assignedUser": "Assigned User",
+        "teams": "Teams",
+        "project": "Project",
+        "tasks": "Tasks"
+    },
+    "labels": {}
+}

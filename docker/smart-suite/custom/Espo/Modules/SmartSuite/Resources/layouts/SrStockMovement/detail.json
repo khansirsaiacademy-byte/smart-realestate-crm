@@ -1,0 +1,53 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "product"
+                }
+            ],
+            [
+                {
+                    "name": "type"
+                },
+                {
+                    "name": "quantity"
+                }
+            ],
+            [
+                {
+                    "name": "signedQuantity"
+                },
+                {
+                    "name": "movementDate"
+                }
+            ],
+            [
+                {
+                    "name": "reference"
+                },
+                {
+                    "name": "warehouse"
+                }
+            ],
+            [
+                {
+                    "name": "unitCost"
+                },
+                {
+                    "name": "description"
+                }
+            ],
+            [
+                {
+                    "name": "assignedUser"
+                },
+                false
+            ]
+        ]
+    }
+]

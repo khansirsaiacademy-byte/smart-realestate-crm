@@ -1,0 +1,9 @@
+[
+    "product",
+    "name",
+    "quantity",
+    "unitPrice",
+    "discountPercent",
+    "taxRate",
+    "lineTotal"
+]

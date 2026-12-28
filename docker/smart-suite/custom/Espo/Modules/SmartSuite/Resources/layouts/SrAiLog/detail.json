@@ -1,0 +1,37 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "type"
+                }
+            ],
+            [
+                {
+                    "name": "entityType"
+                },
+                {
+                    "name": "entityId"
+                }
+            ],
+            [
+                {
+                    "name": "status"
+                },
+                {
+                    "name": "prompt"
+                }
+            ],
+            [
+                {
+                    "name": "response"
+                },
+                false
+            ]
+        ]
+    }
+]

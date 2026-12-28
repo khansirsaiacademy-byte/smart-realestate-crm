@@ -4,8 +4,17 @@ cd /var/www/html
 
 # Writable dirs (volumes may start root-owned)
 mkdir -p data custom client/custom
+
+# Sync the baked-in SmartSuite custom module into persistent custom volumes.
+# (The custom/ volume masks image files, so copy on each start before rebuild.)
+if [ -d /opt/smart-suite ]; then
+  echo "[smartrealestate] syncing SmartSuite module..."
+  cp -a /opt/smart-suite/custom/. /var/www/html/custom/ 2>/dev/null || true
+  cp -a /opt/smart-suite/client-custom/. /var/www/html/client/custom/ 2>/dev/null || true
+fi
+
 chown -R www-data:www-data data custom client/custom 2>/dev/null || true
-chmod -R 775 data custom 2>/dev/null || true
+chmod -R 775 data custom client/custom 2>/dev/null || true
 
 wait_for_db() {
   echo "[smartrealestate] waiting for database ${DB_HOST:-db}:${DB_PORT:-3306} ..."

@@ -1,0 +1,29 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "priceBook"
+                },
+                {
+                    "name": "product"
+                }
+            ],
+            [
+                {
+                    "name": "price"
+                },
+                {
+                    "name": "discountPercent"
+                }
+            ],
+            [
+                {
+                    "name": "description"
+                },
+                false
+            ]
+        ]
+    }
+]

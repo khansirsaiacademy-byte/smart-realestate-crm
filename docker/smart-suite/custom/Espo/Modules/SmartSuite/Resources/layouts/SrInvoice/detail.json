@@ -1,0 +1,77 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [
+                {
+                    "name": "name"
+                },
+                {
+                    "name": "account"
+                }
+            ],
+            [
+                {
+                    "name": "contact"
+                },
+                {
+                    "name": "salesOrder"
+                }
+            ],
+            [
+                {
+                    "name": "status"
+                },
+                {
+                    "name": "invoiceDate"
+                }
+            ],
+            [
+                {
+                    "name": "dueDate"
+                },
+                {
+                    "name": "paymentDate"
+                }
+            ],
+            [
+                {
+                    "name": "currency"
+                },
+                {
+                    "name": "subtotal"
+                }
+            ],
+            [
+                {
+                    "name": "discountAmount"
+                },
+                {
+                    "name": "taxAmount"
+                }
+            ],
+            [
+                {
+                    "name": "total"
+                },
+                {
+                    "name": "amountPaid"
+                }
+            ],
+            [
+                {
+                    "name": "balanceDue"
+                },
+                {
+                    "name": "description"
+                }
+            ],
+            [
+                {
+                    "name": "assignedUser"
+                },
+                false
+            ]
+        ]
+    }
+]

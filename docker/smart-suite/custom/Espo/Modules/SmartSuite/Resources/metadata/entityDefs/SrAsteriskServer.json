@@ -1,0 +1,108 @@
+{
+    "fields": {
+        "name": {
+            "type": "varchar",
+            "required": true,
+            "maxLength": 255
+        },
+        "description": {
+            "type": "text"
+        },
+        "createdAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "modifiedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "createdBy": {
+            "type": "link",
+            "readOnly": true
+        },
+        "modifiedBy": {
+            "type": "link",
+            "readOnly": true
+        },
+        "assignedUser": {
+            "type": "link"
+        },
+        "teams": {
+            "type": "linkMultiple"
+        },
+        "host": {
+            "type": "varchar",
+            "required": true,
+            "maxLength": 255
+        },
+        "port": {
+            "type": "int",
+            "default": 5038
+        },
+        "username": {
+            "type": "varchar",
+            "maxLength": 100
+        },
+        "secret": {
+            "type": "varchar",
+            "maxLength": 255
+        },
+        "context": {
+            "type": "varchar",
+            "default": "from-internal",
+            "maxLength": 100
+        },
+        "defaultExtension": {
+            "type": "varchar",
+            "maxLength": 50
+        },
+        "isActive": {
+            "type": "bool",
+            "default": true
+        },
+        "status": {
+            "type": "enum",
+            "options": [
+                "Unknown",
+                "Connected",
+                "Error"
+            ],
+            "default": "Unknown",
+            "displayAsLabel": true,
+            "audited": true,
+            "style": {
+                "Connected": "success",
+                "Error": "danger"
+            },
+            "view": "views/fields/enum-styled"
+        },
+        "lastCheckedAt": {
+            "type": "datetime",
+            "readOnly": true
+        },
+        "lastError": {
+            "type": "text",
+            "readOnly": true
+        }
+    },
+    "links": {
+        "createdBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "modifiedBy": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "assignedUser": {
+            "type": "belongsTo",
+            "entity": "User"
+        },
+        "teams": {
+            "type": "hasMany",
+            "entity": "Team",
+            "relationName": "entityTeam",
+            "layoutRelationshipsDisabled": true
+        }
+    }
+}
