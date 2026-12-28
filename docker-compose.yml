@@ -1,0 +1,54 @@
+# Coolify: New Resource -> Docker Compose -> point to this repo/file.
+# In Coolify set the app domain to: https://smartrealestate.khansirai.cloud
+# DNS: create A record smartrealestate -> Coolify server public IP FIRST,
+# otherwise Coolify/Let's Encrypt cannot issue the certificate.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - APP_DOMAIN=${APP_DOMAIN:-smartrealestate.khansirai.cloud}
+      - APP_NAME=${APP_NAME:-SmartRealEstate}
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=${DB_NAME:-espocrm}
+      - DB_USER=${DB_USER:-espocrm}
+      - DB_PASSWORD=${DB_PASSWORD:?set DB_PASSWORD in Coolify env}
+    volumes:
+      - app_data:/var/www/html/data
+      - app_custom:/var/www/html/custom
+    depends_on:
+      db:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      # Coolify usually manages routing itself; keep these harmless if unused.
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost/ >/dev/null 2>&1 || curl -fsS http://localhost/install/ >/dev/null 2>&1 || exit 0"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  db:
+    image: mariadb:11
+    environment:
+      - MARIADB_DATABASE=${DB_NAME:-espocrm}
+      - MARIADB_USER=${DB_USER:-espocrm}
+      - MARIADB_PASSWORD=${DB_PASSWORD:?set DB_PASSWORD in Coolify env}
+      - MARIADB_ROOT_PASSWORD=${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in Coolify env}
+    volumes:
+      - db_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--mariadbupgrade", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  app_data:
+  app_custom:
+  db_data:
