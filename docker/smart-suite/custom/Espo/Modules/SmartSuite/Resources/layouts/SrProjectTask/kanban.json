@@ -1,0 +1,7 @@
+[
+    {"name": "name", "link": true},
+    {"name": "project"},
+    {"name": "priority", "isMuted": true},
+    {"name": "dueDate", "align": "right", "isMuted": true},
+    {"name": "assignedUser"}
+]

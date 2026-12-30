@@ -52,7 +52,7 @@ class BeforeSave implements BeforeSaveInterface
                     $entity->set('unitPriceCurrency', $product->get('priceCurrency') ?: $currency);
                 }
 
-                if ((float) $taxRate === 0.0 && (float) $product->get('taxRate') > 0) {
+                if (($taxRate === null || $taxRate === '') && (float) $product->get('taxRate') > 0) {
                     $taxRate = (float) $product->get('taxRate');
                     $entity->set('taxRate', $taxRate);
                 }
