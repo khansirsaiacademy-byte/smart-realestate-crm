@@ -172,9 +172,52 @@ define('smart-suite:views/sr-report/runner', ['views/main'], function (Dep) {
             this.$result.append(box);
         },
 
+        errorMessage: function (error, fallback) {
+            var reason = null;
+
+            if (error && typeof error.getResponseHeader === 'function') {
+                reason = error.getResponseHeader('X-Status-Reason');
+            }
+
+            if (reason) {
+                try {
+                    var parsedReason = JSON.parse(reason);
+
+                    if (parsedReason && typeof parsedReason === 'object' && parsedReason.reason) {
+                        reason = parsedReason.reason;
+                    } else if (typeof parsedReason === 'string') {
+                        reason = parsedReason;
+                    }
+                } catch (e) {}
+
+                if (typeof reason === 'string' && reason.trim()) {
+                    return reason.trim();
+                }
+            }
+
+            if (error && error.responseJSON && error.responseJSON.message) {
+                return error.responseJSON.message;
+            }
+
+            if (error && error.responseText) {
+                try {
+                    var parsed = JSON.parse(error.responseText);
+
+                    if (parsed && parsed.message) {
+                        return parsed.message;
+                    }
+                } catch (e) {}
+            }
+
+            if (error && error.message) {
+                return error.message;
+            }
+
+            return fallback || 'Request failed.';
+        },
+
         runReport: function (id) {
             this.showMessage('Running report...');
-            this.$result.find('button[data-action="run"]');
 
             Espo.Ajax.getRequest('SmartSuite/report/' + encodeURIComponent(id) + '/run')
                 .then(function (result) {
@@ -182,15 +225,7 @@ define('smart-suite:views/sr-report/runner', ['views/main'], function (Dep) {
                     this.renderResult(result);
                 }.bind(this))
                 .catch(function (error) {
-                    var message = 'Could not run report.';
-
-                    if (error && error.responseJSON && error.responseJSON.message) {
-                        message = error.responseJSON.message;
-                    } else if (error && error.message) {
-                        message = error.message;
-                    }
-
-                    this.showMessage(message);
+                    this.showMessage(this.errorMessage(error, 'Could not run report.'));
                 }.bind(this));
         },
 

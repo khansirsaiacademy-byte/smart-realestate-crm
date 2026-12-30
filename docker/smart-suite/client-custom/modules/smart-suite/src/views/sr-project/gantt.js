@@ -131,31 +131,28 @@ define('smart-suite:views/sr-project/gantt', ['views/main'], function (Dep) {
         loadData: function () {
             this.renderMessage('Loading projects...');
 
-            var projectRequest = Espo.Ajax.getRequest('SrProject', {
-                maxSize: 200,
+            var projectRequest = this.fetchAll('SrProject', {
                 orderBy: 'startDate',
                 order: 'asc',
                 select: 'name,status,startDate,endDate,progress,priority'
-            });
+            }, 2000);
 
-            var taskRequest = Espo.Ajax.getRequest('SrProjectTask', {
-                maxSize: 1000,
+            var taskRequest = this.fetchAll('SrProjectTask', {
                 orderBy: 'dueDate',
                 order: 'asc',
                 select: 'name,status,startDate,dueDate,progress,projectId,projectName,milestoneId,milestoneName'
-            });
+            }, 4000);
 
-            var milestoneRequest = Espo.Ajax.getRequest('SrMilestone', {
-                maxSize: 500,
+            var milestoneRequest = this.fetchAll('SrMilestone', {
                 orderBy: 'dueDate',
                 order: 'asc',
                 select: 'name,status,dueDate,projectId,projectName'
-            });
+            }, 2000);
 
             Promise.all([projectRequest, taskRequest, milestoneRequest]).then(function (responses) {
-                this.projects = this.extractList(responses[0]);
-                this.tasks = this.extractList(responses[1]);
-                this.milestones = this.extractList(responses[2]);
+                this.projects = responses[0];
+                this.tasks = responses[1];
+                this.milestones = responses[2];
                 this.loaded = true;
 
                 if (this.projectId && !this.projects.some(function (project) {
@@ -166,9 +163,56 @@ define('smart-suite:views/sr-project/gantt', ['views/main'], function (Dep) {
 
                 this.populateFilter();
                 this.renderGantt();
-            }.bind(this)).catch(function () {
-                this.renderMessage('Could not load project data. Please try again.');
+            }.bind(this)).catch(function (error) {
+                var message = 'Could not load project data. Please try again.';
+
+                if (error && typeof error.getResponseHeader === 'function') {
+                    var reason = error.getResponseHeader('X-Status-Reason');
+
+                    if (reason) {
+                        message = reason;
+                    }
+                }
+
+                this.renderMessage(message);
             }.bind(this));
+        },
+
+        fetchAll: function (entityType, params, cap) {
+            var pageSize = 200;
+            var all = [];
+            var self = this;
+
+            function requestPage(offset) {
+                var requestParams = {
+                    maxSize: pageSize,
+                    offset: offset
+                };
+
+                Object.keys(params).forEach(function (key) {
+                    requestParams[key] = params[key];
+                });
+
+                return Espo.Ajax.getRequest(entityType, requestParams).then(function (response) {
+                    var list = self.extractList(response);
+                    all = all.concat(list);
+
+                    var total = response && !Array.isArray(response) && typeof response.total === 'number'
+                        ? response.total
+                        : null;
+                    var done = list.length < pageSize
+                        || (total !== null && all.length >= total)
+                        || all.length >= cap;
+
+                    if (done) {
+                        return all.slice(0, cap);
+                    }
+
+                    return requestPage(offset + list.length);
+                });
+            }
+
+            return requestPage(0);
         },
 
         extractList: function (response) {

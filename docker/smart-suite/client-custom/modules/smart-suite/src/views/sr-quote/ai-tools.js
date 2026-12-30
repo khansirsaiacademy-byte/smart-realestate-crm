@@ -433,6 +433,28 @@ define('smart-suite:views/sr-quote/ai-tools', ['views/main'], function (Dep) {
         },
 
         errorMessage: function (error, fallback) {
+            var reason = null;
+
+            if (error && typeof error.getResponseHeader === 'function') {
+                reason = error.getResponseHeader('X-Status-Reason');
+            }
+
+            if (reason) {
+                try {
+                    var parsedReason = JSON.parse(reason);
+
+                    if (parsedReason && typeof parsedReason === 'object' && parsedReason.reason) {
+                        reason = parsedReason.reason;
+                    } else if (typeof parsedReason === 'string') {
+                        reason = parsedReason;
+                    }
+                } catch (e) {}
+
+                if (typeof reason === 'string' && reason.trim()) {
+                    return reason.trim();
+                }
+            }
+
             if (error && error.responseJSON && error.responseJSON.message) {
                 return error.responseJSON.message;
             }
